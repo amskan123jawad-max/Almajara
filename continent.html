@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -9,24 +10,25 @@ body{background:#050816;color:#fff;font-family:sans-serif;margin:0;padding:20px;
 a{color:#facc15;text-decoration:none}
 .btn{display:inline-block;background:#facc15;color:#000;padding:14px 28px;border-radius:30px;font-weight:bold;margin:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;max-width:1000px;margin:30px auto}
-.card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:24px 10px}
+.card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:24px 10px;color:#fff}
 </style>
 </head>
 <body>
 <a href="index.html">← رجوع للمجرة</a>
 <h1 id="title"></h1>
-<a class="btn" href="#">افتح متجرك بـ 12 دولار في العام</a>
+<a class="btn" id="openBtn" href="open.html">افتح متجرك بـ 12 دولار في العام</a>
 <div class="grid" id="grid">جاري التحميل...</div>
 <script>
 const q=new URLSearchParams(location.search);
 document.getElementById('title').textContent=q.get('name');
+document.getElementById('openBtn').href='open.html?continent='+q.get('id');
 const KEY='sb_publishable_AsiheaisZ8bB1SdTIqTnUQ_bpGLjwmy';
 fetch('https://aaeiibtmyhmfzlpvagcg.supabase.co/rest/v1/stores?select=*&continent_id=eq.'+q.get('id'),
 {headers:{apikey:KEY,Authorization:'Bearer '+KEY}})
 .then(r=>r.json())
 .then(data=>{
 document.getElementById('grid').innerHTML=data.length?
-data.map(s=>`<div class="card"><h3>${s.name}</h3><p>${s.description||''}</p></div>`).join(''):
+data.map(s=>`<a class="card" href="store.html?id=${s.id}&name=${encodeURIComponent(s.name)}"><h3>${s.name}</h3><p>${s.description||''}</p></a>`).join(''):
 '<p>لا توجد متاجر بعد. كن أول متجر في هذه القارة.</p>';
 });
 </script>
