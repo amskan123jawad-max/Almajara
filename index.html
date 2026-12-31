@@ -9,7 +9,7 @@ body{background:#050816;color:#fff;font-family:sans-serif;margin:0;padding:20px;
 h1{font-size:42px;margin:10px}
 p{color:#facc15;font-size:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;max-width:1000px;margin:30px auto}
-.card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:28px 10px;font-size:18px}
+.card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:28px 10px;font-size:18px;color:#fff;text-decoration:none}
 .icon{font-size:42px;display:block;margin-bottom:10px}
 </style>
 </head>
@@ -18,13 +18,13 @@ p{color:#facc15;font-size:18px}
 <p>12 دولار في العام، صفر عمولة</p>
 <div class="grid" id="grid">جاري التحميل...</div>
 <script>
-const URL='https://aaeiibtmyhmfzlpvagcg.supabase.co/rest/v1/continents?select=*&order=id';
 const KEY='sb_publishable_AsiheaisZ8bB1SdTIqTnUQ_bpGLjwmy';
-fetch(URL,{headers:{apikey:KEY,Authorization:'Bearer '+KEY}})
+fetch('https://aaeiibtmyhmfzlpvagcg.supabase.co/rest/v1/continents?select=*&order=id',
+{headers:{apikey:KEY,Authorization:'Bearer '+KEY}})
 .then(r=>r.json())
 .then(data=>{
 document.getElementById('grid').innerHTML=data.map(c=>
-`<div class="card"><span class="icon">${c.icon}</span>${c.name}</div>`).join('');
+`<a class="card" href="continent.html?id=${c.id}&name=${encodeURIComponent(c.name)}"><span class="icon">${c.icon}</span>${c.name}</a>`).join('');
 });
 </script>
 </body>
