@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متجر</title>
+<style>
+body{background:#050816;color:#fff;font-family:sans-serif;margin:0;padding:20px;text-align:center}
+a{color:#facc15;text-decoration:none}
+input,textarea{width:90%;max-width:420px;padding:14px;margin:8px;border-radius:12px;border:1px solid #1f2937;background:#111827;color:#fff;font-size:16px}
+button{background:#facc15;color:#000;padding:14px 34px;border:0;border-radius:30px;font-weight:bold;font-size:17px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;max-width:1000px;margin:30px auto}
+.card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:24px 10px}
+.price{color:#facc15;font-size:20px;font-weight:bold}
+</style>
+</head>
+<body>
+<a href="index.html">← رجوع للمجرة</a>
+<h1 id="title"></h1>
+<div class="grid" id="grid">جاري التحميل...</div>
+<h2>زيد منتج ولا خدمة</h2>
+<input id="pname" placeholder="اسم المنتج">
+<input id="pprice" type="number" placeholder="الثمن بالدولار">
+<textarea id="pdesc" placeholder="وصف صغير"></textarea>
+<br>
+<button onclick="addProduct()">زيد المنتج</button>
+<p id="msg"></p>
+<script>
+const q=new URLSearchParams(location.search);
+document.getElementById('title').textContent=q.get('name');
+const KEY='sb_publishable_AsiheaisZ8bB1SdTIqTnUQ_bpGLjwmy';
+const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
+function load(){
+fetch('https://aaeiibtmyhmfzlpvagcg.supabase.co/rest/v1/products?select=*&store_id=eq.'+q.get('id'),{headers:H})
+.then(r=>r.json()).then(data=>{
+document.getElementById('grid').innerHTML=data.length?
+data.map(p=>`<div class="card"><h3>${p.name}</h3><p>${p.description||''}</p><p class="price">$${p.price}</p></div>`).join(''):
+'<p>لا توجد منتجات بعد.</p>';
+});
+}
+load();
+function addProduct(){
+fetch('https://aaeiibtmyhmfzlpvagcg.supabase.co/rest/v1/products',{
+method:'POST',headers:H,
+body:JSON.stringify({
+store_id:q.get('id'),
+name:document.getElementById('pname').value,
+price:document.getElementById('pprice').value,
+description:document.getElementById('pdesc').value
+})}).then(r=>{
+document.getElementById('msg').textContent=r.ok?'✅ تزاد المنتج':'وقع خطأ';
+load();
+});
+}
+</script>
+</body>
+</html>
