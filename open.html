@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>افتح متجرك</title>
+<style>
+body{background:#050816;color:#fff;font-family:sans-serif;margin:0;padding:20px;text-align:center}
+input,select,textarea{width:90%;max-width:420px;padding:14px;margin:8px;border-radius:12px;border:1px solid #1f2937;background:#111827;color:#fff;font-size:16px}
+button{background:#facc15;color:#000;padding:14px 34px;border:0;border-radius:30px;font-weight:bold;font-size:17px;margin-top:14px}
+a{color:#facc15}
+</style>
+</head>
+<body>
+<a href="index.html">← رجوع للمجرة</a>
+<h1>افتح متجرك</h1>
+<p>12 دولار في العام، صفر عمولة</p>
+<input id="name" placeholder="اسم متجرك">
+<textarea id="desc" placeholder="شنو كتبيع ولا شنو خدمتك؟"></textarea>
+<select id="continent"></select>
+<br>
+<button onclick="openStore()">افتح المتجر</button>
+<p id="msg"></p>
+<script>
+const KEY='sb_publishable_AsiheaisZ8bB1SdTIqTnUQ_bpGLjwmy';
+const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
+fetch('https://aaeiibtmyhmfzlpvagcg.supabase.co/rest/v1/continents?select=*&order=id',{headers:H})
+.then(r=>r.json()).then(data=>{
+document.getElementById('continent').innerHTML=
+data.map(c=>`<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+});
+function openStore(){
+fetch('https://aaeiibtmyhmfzlpvagcg.supabase.co/rest/v1/stores',{
+method:'POST',headers:H,
+body:JSON.stringify({
+name:document.getElementById('name').value,
+description:document.getElementById('desc').value,
+continent_id:document.getElementById('continent').value
+})})
+.then(r=>{
+document.getElementById('msg').textContent=
+r.ok?'✅ تصاوب متجرك! ارجع للقارة وغادي تلقاه':'وقع خطأ، عاود المحاولة';
+});
+}
+</script>
+</body>
+</html>
