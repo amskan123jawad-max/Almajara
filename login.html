@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دخول</title>
+<style>
+body{background:#050816;color:#fff;font-family:sans-serif;margin:0;padding:20px;text-align:center}
+input{width:90%;max-width:420px;padding:14px;margin:8px;border-radius:12px;border:1px solid #1f2937;background:#111827;color:#fff;font-size:16px}
+button{background:#facc15;color:#000;padding:14px 30px;border:0;border-radius:30px;font-weight:bold;font-size:16px;margin:8px}
+a{color:#facc15}
+</style>
+</head>
+<body>
+<a href="index.html">← رجوع للمجرة</a>
+<h1>🌌 المجرة</h1>
+<input id="email" type="email" placeholder="الإيميل">
+<input id="pass" type="password" placeholder="كلمة السر">
+<br>
+<button onclick="auth('signup')">صاوب حساب</button>
+<button onclick="auth('login')">دخول</button>
+<p id="msg"></p>
+<script>
+const KEY='sb_publishable_AsiheaisZ8bB1SdTIqTnUQ_bpGLjwmy';
+function auth(type){
+const url=type==='signup'?
+'https://aaeiibtmyhmfzlpvagcg.supabase.co/auth/v1/signup':
+'https://aaeiibtmyhmfzlpvagcg.supabase.co/auth/v1/token?grant_type=password';
+fetch(url,{method:'POST',
+headers:{apikey:KEY,'Content-Type':'application/json'},
+body:JSON.stringify({
+email:document.getElementById('email').value,
+password:document.getElementById('pass').value
+})})
+.then(r=>r.json()).then(d=>{
+if(d.access_token){
+localStorage.setItem('token',d.access_token);
+localStorage.setItem('user_id',d.user.id);
+document.getElementById('msg').textContent='✅ مرحبا بيك في المجرة';
+}else if(d.id||d.user){
+document.getElementById('msg').textContent='✅ تصاوب الحساب، دابا اضغط دخول';
+}else{
+document.getElementById('msg').textContent='وقع خطأ: '+(d.msg||d.message||'عاود المحاولة');
+}
+});
+}
+</script>
+</body>
+</html>
